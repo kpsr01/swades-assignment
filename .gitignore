@@ -1,0 +1,17 @@
+# Node
+node_modules/
+package-lock.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
+*.swo
+
+# Build
+*.crx
+*.pem
+*.zip

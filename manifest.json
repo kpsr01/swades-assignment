@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Zoho CRM Data Extractor",
+  "version": "1.0.0",
+  "description": "Extract and manage data from Zoho CRM modules - Leads, Contacts, Accounts, Deals, and Tasks",
+  
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  
+  "host_permissions": [
+    "https://*.zoho.com/*",
+    "https://*.zohocrm.com/*",
+    "https://*.zoho.in/*",
+    "https://*.zohocrm.in/*"
+  ],
+  
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.zoho.com/crm/*",
+        "https://*.zohocrm.com/*",
+        "https://*.zoho.in/crm/*",
+        "https://*.zohocrm.in/*"
+      ],
+      "js": ["content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
